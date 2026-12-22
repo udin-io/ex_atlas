@@ -425,6 +425,8 @@ defmodule ExAtlas.Providers.LambdaLabsSpawnTest do
       server: server,
       opts: opts
     } do
+      opts = Keyword.put(opts, :req_options, adapter: &Api.large_request_adapter/1)
+
       expect_types(server)
       expect_launch(server)
 

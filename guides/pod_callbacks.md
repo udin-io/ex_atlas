@@ -71,7 +71,7 @@ Three constraints, and each one matters:
   * **Outside your own authentication plug.** The bearer token in the request
     *is* the authentication. Running it through a plug that expects a
     logged-in user only produces confusing redirects.
-  * **Not through `Plug.Parsers`.** Its 8 MB default is the memory vector the
+  * **Not through `Plug.Parsers`.** Its default limits are the memory vector the
     plug exists to close. `ExAtlas.Callback.Plug` reads the body itself with a
     per-kind cap applied *before* anything is decoded.
 

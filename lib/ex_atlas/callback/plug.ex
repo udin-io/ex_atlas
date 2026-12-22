@@ -29,7 +29,7 @@ if Code.ensure_loaded?(Plug) do
       * **Outside your own authentication plug.** The bearer token in the
         request *is* the authentication; running it through a plug that expects
         a logged-in user only produces confusing 302s.
-      * **Not through `Plug.Parsers`.** Its 8 MB default is the memory vector
+      * **Not through `Plug.Parsers`.** Its default limits are the memory vector
         this whole module exists to close. This plug reads the body itself,
         with a per-kind cap applied *before* anything is decoded. A `forward`
         in a Phoenix router runs after the endpoint's parsers, so put the
