@@ -423,7 +423,7 @@ config :ex_atlas, :callback,
   base_url: "https://app.example.com/atlas/cb"
 
 # lib/my_app_web/router.ex — outside :browser, outside your auth, and NOT
-# through Plug.Parsers (its 8 MB default is the memory vector).
+# through Plug.Parsers (its default limits are the memory vector).
 scope "/atlas" do
   forward "/cb", ExAtlas.Callback.Plug
 end

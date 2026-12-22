@@ -42,6 +42,27 @@ defmodule ExAtlas.Test.Api do
   @doc "The `:plug` option value that routes a request to its `Api`."
   def plug, do: &__MODULE__.dispatch/1
 
+  @doc """
+  A `Req` adapter for a request of more than 1 MB. Req's `:plug` option parses a
+  request with Plug's defaults, which since plug 1.21 refuse one that large. Lambda
+  takes a launch script this long.
+  """
+  def large_request_adapter(%Req.Request{} = request) do
+    conn =
+      %Plug.Conn{}
+      |> Req.Plug.Adapter.conn(
+        request.method,
+        request.url,
+        IO.iodata_to_binary(request.body || "")
+      )
+      |> Map.put(:req_headers, Req.Fields.get_list(request.headers))
+      |> Plug.Conn.fetch_query_params()
+      |> dispatch()
+
+    {request,
+     Req.Response.new(status: conn.status, headers: conn.resp_headers, body: conn.resp_body)}
+  end
+
   @doc "Answer `method path` with `fun`, any number of times, including none."
   def stub(%__MODULE__{} = api, method, path, fun), do: register(api, :stub, method, path, fun)
 
